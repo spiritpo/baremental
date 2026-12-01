@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.baremental.mapper.OperationLogMapper">
+
+    <select id="selectLogPage" resultType="com.example.baremental.Entity.OperationLog">
+        SELECT * FROM operation_logs
+        <where>
+            <if test='username != null and username != ""'>
+                AND username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test='operationType != null and operationType != ""'>
+                AND operation_type = #{operationType}
+            </if>
+            <if test='operationModule != null and operationModule != ""'>
+                AND operation_module LIKE CONCAT('%', #{operationModule}, '%')
+            </if>
+            <if test='startTime != null and startTime != ""'>
+                AND operation_time <![CDATA[>=]]> #{startTime}
+            </if>
+            <if test='endTime != null and endTime != ""'>
+                AND operation_time <![CDATA[<=]]> #{endTime}
+            </if>
+        </where>
+        ORDER BY operation_time DESC
+    </select>
+
+</mapper>
+

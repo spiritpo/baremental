@@ -1,0 +1,31 @@
+# ---- Java / Maven ----
+bareMental/target/
+*.class
+*.log
+
+# ---- 本地敏感配置（不要提交真实密码/Token）----
+bareMental/src/main/resources/application-secret.properties
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+*.ipr
+*.iws
+
+# ---- Node / 前端 ----
+web/node_modules/
+web/dist/
+web/.env.local
+.env.local
+npm-debug.log*
+yarn-error.log*
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- 临时/备份 ----
+*.orig
+*.bak
+*.swp

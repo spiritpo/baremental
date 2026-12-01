@@ -1,0 +1,16 @@
+// Entity/dto/InstanceEditDto.java
+package com.example.baremental.Entity.dto;
+
+import lombok.Data;
+
+/**
+ * 编辑实例DTO
+ */
+@Data
+public class InstanceEditDto {
+    private Integer instanceId;             // 实例ID
+    private String name;                   // 实例名称
+    private String description;             // 描述
+    private String instanceType;           // 实例类型（可选）
+    private Integer nodeId;                 // 绑定的DPU节点ID（可选）
+}
